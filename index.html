@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Секретный Генератор Идей</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #1e1e1e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #ideaBox {
+      background: #333;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    #ideaBox img {
+      max-width: 100%;
+      max-height: 150px;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff4c4c;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #ff1a1a;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Секретный Генератор Идей 😎</h1>
+<div id="ideaBox">
+  Нажми кнопку, чтобы получить идею!
+</div>
+<button onclick="generateIdea()">Сгенерировать</button>
+
+<script>
+const ideas = [
+  {text: "Сделай 10 отжиманий и закричи слово 'хуй'", img: "meme1.jpg"},
+  {text: "Прочитай одну страницу книги", img: "meme2.jpg"},
+  {text: "Сделай глубокий вдох и улыбнись самому себе", img: "meme3.jpg"},
+  {text: "Придумай новый ник для игры", img: "meme4.jpg"},
+  {text: "Напиши одну смешную шутку друзьям", img: "meme5.jpg"},
+  {text: "Скажи что-то приятное самому себе в зеркало", img: "meme6.jpg"},
+  {text: "Нарисуй палкой на бумаге любой мем", img: "meme7.jpg"},
+  {text: "Придумай 3 новых идеи для сайта", img: "meme8.jpg"},
+  {text: "Сделай короткую растяжку", img: "meme9.jpg"},
+  {text: "Выпей стакан воды и скажи 'Я красавчик!'", img: "meme10.jpg"}
+];
+
+function generateIdea() {
+  const idea = ideas[Math.floor(Math.random() * ideas.length)];
+  const box = document.getElementById('ideaBox');
+  box.innerHTML = `<p>${idea.text}</p><img src="${idea.img}" alt="Мем">`;
+}
+</script>
+
+</body>
+</html>
